@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.CommandLine</PackageId>
+    <Description>Small helpers for System.CommandLine 3: fluent With/Does to build commands in one expression, enum options that reject undefined values such as -t 9, comma-separated and key=value options, value checks, and a Run method with fixed exit codes (0 done, 1 failed, 2 usage), error prefixes, exception-to-exit-code mapping and an off switch for @response files. Trim- and AOT-safe, no reflection.</Description>
+    <PackageTags>command-line;cli;system.commandline;fluent;parser;aot;dotnet-tool</PackageTags>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+</Project>

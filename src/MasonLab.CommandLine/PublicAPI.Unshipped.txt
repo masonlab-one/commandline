@@ -1,0 +1,60 @@
+#nullable enable
+const MasonLab.CommandLine.ExitCodes.Failed = 1 -> int
+const MasonLab.CommandLine.ExitCodes.Succeeded = 0 -> int
+const MasonLab.CommandLine.ExitCodes.Usage = 2 -> int
+MasonLab.CommandLine.CommandExtensions
+MasonLab.CommandLine.CommandLineRun
+MasonLab.CommandLine.CommandLineRunOptions
+MasonLab.CommandLine.CommandLineRunOptions.CommandLineRunOptions() -> void
+MasonLab.CommandLine.CommandLineRunOptions.Error.get -> System.IO.TextWriter?
+MasonLab.CommandLine.CommandLineRunOptions.Error.init -> void
+MasonLab.CommandLine.CommandLineRunOptions.Handle<TException>(int exitCode = 1, System.Func<TException!, string!>? message = null) -> MasonLab.CommandLine.CommandLineRunOptions!
+MasonLab.CommandLine.CommandLineRunOptions.MessagePrefix.get -> string!
+MasonLab.CommandLine.CommandLineRunOptions.MessagePrefix.init -> void
+MasonLab.CommandLine.CommandLineRunOptions.Output.get -> System.IO.TextWriter?
+MasonLab.CommandLine.CommandLineRunOptions.Output.init -> void
+MasonLab.CommandLine.CommandLineRunOptions.PosixBundling.get -> bool
+MasonLab.CommandLine.CommandLineRunOptions.PosixBundling.init -> void
+MasonLab.CommandLine.CommandLineRunOptions.ResponseFiles.get -> bool
+MasonLab.CommandLine.CommandLineRunOptions.ResponseFiles.init -> void
+MasonLab.CommandLine.CommandLineRunOptions.UsageExitCode.get -> int
+MasonLab.CommandLine.CommandLineRunOptions.UsageExitCode.init -> void
+MasonLab.CommandLine.CommandLineUsageException
+MasonLab.CommandLine.CommandLineUsageException.CommandLineUsageException() -> void
+MasonLab.CommandLine.CommandLineUsageException.CommandLineUsageException(string! message) -> void
+MasonLab.CommandLine.CommandLineUsageException.CommandLineUsageException(string! message, System.Exception! innerException) -> void
+MasonLab.CommandLine.ExitCodes
+MasonLab.CommandLine.ListValues
+MasonLab.CommandLine.OptionExtensions
+MasonLab.CommandLine.ValueChecks
+static MasonLab.CommandLine.CommandExtensions.AlsoCalled<TCommand>(this TCommand! command, params string![]! aliases) -> TCommand!
+static MasonLab.CommandLine.CommandExtensions.Does<TCommand>(this TCommand! command, System.Action<System.CommandLine.ParseResult!>! action) -> TCommand!
+static MasonLab.CommandLine.CommandExtensions.Does<TCommand>(this TCommand! command, System.Func<System.CommandLine.ParseResult!, int>! action) -> TCommand!
+static MasonLab.CommandLine.CommandExtensions.Does<TCommand>(this TCommand! command, System.Func<System.CommandLine.ParseResult!, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! action) -> TCommand!
+static MasonLab.CommandLine.CommandExtensions.Does<TCommand>(this TCommand! command, System.Func<System.CommandLine.ParseResult!, System.Threading.CancellationToken, System.Threading.Tasks.Task<int>!>! action) -> TCommand!
+static MasonLab.CommandLine.CommandExtensions.Hidden<TSymbol>(this TSymbol! symbol) -> TSymbol!
+static MasonLab.CommandLine.CommandExtensions.With<TCommand>(this TCommand! command, params System.CommandLine.Symbol![]! children) -> TCommand!
+static MasonLab.CommandLine.CommandLineRun.Run(this System.CommandLine.Command! command, System.Collections.Generic.IReadOnlyList<string!>! args, MasonLab.CommandLine.CommandLineRunOptions? options = null) -> int
+static MasonLab.CommandLine.CommandLineRun.RunAsync(this System.CommandLine.Command! command, System.Collections.Generic.IReadOnlyList<string!>! args, MasonLab.CommandLine.CommandLineRunOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+static MasonLab.CommandLine.ListValues.Pairs(this System.CommandLine.Option<System.Collections.Generic.Dictionary<string!, string!>!>! option, char separator = '=', System.StringComparer? keyComparer = null) -> System.CommandLine.Option<System.Collections.Generic.Dictionary<string!, string!>!>!
+static MasonLab.CommandLine.ListValues.Separated(this System.CommandLine.Option<string![]!>! option, char separator) -> System.CommandLine.Option<string![]!>!
+static MasonLab.CommandLine.ListValues.Separated<TEnum>(this System.CommandLine.Option<TEnum[]!>! option, char separator) -> System.CommandLine.Option<TEnum[]!>!
+static MasonLab.CommandLine.OptionExtensions.AlsoCalled<TOption>(this TOption! option, params string![]! aliases) -> TOption!
+static MasonLab.CommandLine.ValueChecks.DefinedNamesOnly<TEnum>(this System.CommandLine.Argument<TEnum>! argument) -> System.CommandLine.Argument<TEnum>!
+static MasonLab.CommandLine.ValueChecks.DefinedNamesOnly<TEnum>(this System.CommandLine.Argument<TEnum?>! argument) -> System.CommandLine.Argument<TEnum?>!
+static MasonLab.CommandLine.ValueChecks.DefinedNamesOnly<TEnum>(this System.CommandLine.Argument<TEnum[]!>! argument) -> System.CommandLine.Argument<TEnum[]!>!
+static MasonLab.CommandLine.ValueChecks.DefinedNamesOnly<TEnum>(this System.CommandLine.Option<TEnum>! option) -> System.CommandLine.Option<TEnum>!
+static MasonLab.CommandLine.ValueChecks.DefinedNamesOnly<TEnum>(this System.CommandLine.Option<TEnum?>! option) -> System.CommandLine.Option<TEnum?>!
+static MasonLab.CommandLine.ValueChecks.DefinedNamesOnly<TEnum>(this System.CommandLine.Option<TEnum[]!>! option) -> System.CommandLine.Option<TEnum[]!>!
+static MasonLab.CommandLine.ValueChecks.DefinedValuesOnly<TEnum>(this System.CommandLine.Argument<TEnum>! argument) -> System.CommandLine.Argument<TEnum>!
+static MasonLab.CommandLine.ValueChecks.DefinedValuesOnly<TEnum>(this System.CommandLine.Argument<TEnum?>! argument) -> System.CommandLine.Argument<TEnum?>!
+static MasonLab.CommandLine.ValueChecks.DefinedValuesOnly<TEnum>(this System.CommandLine.Argument<TEnum[]!>! argument) -> System.CommandLine.Argument<TEnum[]!>!
+static MasonLab.CommandLine.ValueChecks.DefinedValuesOnly<TEnum>(this System.CommandLine.Option<TEnum>! option) -> System.CommandLine.Option<TEnum>!
+static MasonLab.CommandLine.ValueChecks.DefinedValuesOnly<TEnum>(this System.CommandLine.Option<TEnum?>! option) -> System.CommandLine.Option<TEnum?>!
+static MasonLab.CommandLine.ValueChecks.DefinedValuesOnly<TEnum>(this System.CommandLine.Option<TEnum[]!>! option) -> System.CommandLine.Option<TEnum[]!>!
+static MasonLab.CommandLine.ValueChecks.InRange<T>(this System.CommandLine.Argument<T>! argument, T min, T max) -> System.CommandLine.Argument<T>!
+static MasonLab.CommandLine.ValueChecks.InRange<T>(this System.CommandLine.Option<T>! option, T min, T max) -> System.CommandLine.Option<T>!
+static MasonLab.CommandLine.ValueChecks.Must<T>(this System.CommandLine.Argument<T>! argument, System.Func<T, bool>! rule, string! error) -> System.CommandLine.Argument<T>!
+static MasonLab.CommandLine.ValueChecks.Must<T>(this System.CommandLine.Argument<T>! argument, System.Func<T, bool>! rule, System.Func<T, string!>! error) -> System.CommandLine.Argument<T>!
+static MasonLab.CommandLine.ValueChecks.Must<T>(this System.CommandLine.Option<T>! option, System.Func<T, bool>! rule, string! error) -> System.CommandLine.Option<T>!
+static MasonLab.CommandLine.ValueChecks.Must<T>(this System.CommandLine.Option<T>! option, System.Func<T, bool>! rule, System.Func<T, string!>! error) -> System.CommandLine.Option<T>!

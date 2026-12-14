@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). From 1.0.0 on, a breaking change to the public API (tracked
+in `PublicAPI.*.txt`) needs a new major version.
+
+## [Unreleased]
+
+### Added
+- `With` and `Does` to build System.CommandLine 3 commands fluently; `AlsoCalled` and `Hidden`.
+- `DefinedValuesOnly` and `DefinedNamesOnly` for enum options and arguments (plain, nullable and arrays).
+- `Must` and `InRange` value rules.
+- `Separated` for comma-separated string and enum lists, and `Pairs` for `key=value` options.
+- `Run` and `RunAsync` with fixed exit codes (`ExitCodes`), prefixed one-line errors, exception-to-exit-code handlers,
+  `CommandLineUsageException`, and switches for response files and POSIX bundling.
+- A sample tool (`samples/Notes`) with one class per verb, published with Native AOT in CI.
+- Targets net8.0, net10.0 and net11.0; trim- and AOT-safe. Public API tracking (PublicApiAnalyzers), XML docs on every
+  public member, Source Link, symbol packages (`.snupkg`), deterministic CI builds, package README and icon.

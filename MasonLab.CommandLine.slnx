@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MasonLab.CommandLine/MasonLab.CommandLine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MasonLab.CommandLine.Tests/MasonLab.CommandLine.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Notes/Notes.csproj" />
+  </Folder>
+</Solution>
