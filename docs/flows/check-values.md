@@ -1,0 +1,79 @@
+# Check values
+
+_Step 3 of 7 in the [reading order](../README.md#reading-order)._
+
+The checks are System.CommandLine validators. They run during parsing, after a token has been converted, and add parse
+errors. If any error is added, no action runs and [Run](run-command.md) exits with the usage code.
+
+## When checks run
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant P as Parser
+    participant Conv as Type conversion
+    participant V as Validators (ValueChecks)
+    participant R as ParseResult
+
+    P->>Conv: token "9" for Option<Mode>
+    Conv-->>P: (Mode)9, or a conversion error
+    P->>V: run validators for each symbol that appeared
+    V->>V: check tokens and value
+    alt problem
+        V->>R: AddError(message)
+    end
+    R-->>P: Errors
+```
+
+Validators run only for symbols that were given. A default value (from `DefaultValueFactory`) is not checked by `Must`
+or `InRange`, so a default may sit outside a rule on purpose.
+
+## Enum checks
+
+System.CommandLine converts with `Enum.TryParse`, which accepts any number (`--mode 9` on a two-member enum) and ORs
+comma-separated names (`Monday,Tuesday` becomes `Wednesday`). The enum checks refuse those.
+
+```mermaid
+flowchart TD
+    T["token text"] --> P{"Enum.TryParse, any case"}
+    P -->|fails| CE(["already a conversion error;<br/>not reported twice"])
+    P -->|ok| C{"contains ',' and<br/>enum is not [Flags]?"}
+    C -->|yes| E1(["'--x takes one value; got ...'"])
+    C -->|no| N{"DefinedNamesOnly and<br/>any part is a number?"}
+    N -->|yes| E2(["'--x takes a name, not a number; got ...'"])
+    N -->|no| D{"declared?<br/>(for [Flags]: every bit belongs<br/>to a declared member)"}
+    D -->|no| E3(["''9' is not a value of --x. Use one of: ...'"])
+    D -->|yes| OK([valid])
+```
+
+| Call | Numbers | Undeclared values | Several names in one token |
+| --- | --- | --- | --- |
+| none (plain System.CommandLine) | accepted | accepted | ORed together |
+| `DefinedValuesOnly()` | accepted if declared | refused | refused unless `[Flags]` |
+| `DefinedNamesOnly()` | refused | refused | refused unless `[Flags]` |
+
+Both work on `Option<T>`, `Option<T?>`, `Option<T[]>`, `Argument<T>`, `Argument<T?>` and `Argument<T[]>`. Every message
+lists the enum's names. Arguments are shown as `<name>`.
+
+## Custom rules and ranges
+
+```mermaid
+flowchart TD
+    A["Must(rule, error) / InRange(min, max)"] --> I{"value given on the<br/>command line?"}
+    I -->|no, default| SKIP([not checked])
+    I -->|yes| G{"value converts?"}
+    G -->|no| SKIP2(["conversion error already reported"])
+    G -->|yes| R{"rule(value)"}
+    R -->|true| OK([valid])
+    R -->|false| E(["AddError(error(value))"])
+```
+
+- `Must(rule, "message")` or `Must(rule, value => $"...")`: any rule; the message can use the value.
+- `InRange(min, max)`: both ends included, for any `IComparable<T>`. Message: `--rotation must be from 1 to 25; got 30.`
+
+---
+
+<!-- nav -->
+- Previous: [Build a command tree](build-command-tree.md)
+- [Documentation home](../README.md)
+- Next: [Parse lists and pairs](parse-lists-and-pairs.md)
