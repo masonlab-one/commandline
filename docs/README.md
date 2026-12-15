@@ -19,9 +19,7 @@ step to its flow page; every page ends with links to the previous and next page 
 | 6 | [Architecture](architecture.md) | The types and where they hook into System.CommandLine. |
 | 7 | [Release a version](flows/release.md) | How a tag on `main` becomes a package on nuget.org. |
 
-How the package works, from first install to every flow inside it. New here? Go to
-[Getting started](getting-started.md). The project [README](https://github.com/masonlab-one/commandline#readme)
-has the short pitch and quick reference.
+## Terms
 
 - **Symbol:** an option, argument or command (System.CommandLine's base type).
 - **Parse error:** anything System.CommandLine or a validator reports before the action runs.
