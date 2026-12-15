@@ -5,6 +5,51 @@ _Step 3 of 7 in the [reading order](../README.md#reading-order)._
 The checks are System.CommandLine validators. They run during parsing, after a token has been converted, and add parse
 errors. If any error is added, no action runs and [Run](run-command.md) exits with the usage code.
 
+## Example
+
+Every kind of check on one command. A bad value is a parse error: nothing runs and the tool exits with 2.
+
+```csharp
+using System.CommandLine;
+using MasonLab.CommandLine;
+
+var mode = new Option<Mode>("--mode", "-m") { DefaultValueFactory = _ => Mode.Encrypt }
+    .DefinedNamesOnly();                                   // refuses "--mode 7", which the enum parser would accept
+
+var rotation = new Option<int>("--rotation", "-r") { DefaultValueFactory = _ => 13 }
+    .InRange(1, 25);
+
+var output = new Option<string>("--output", "-o")
+    .Must(path => !Directory.Exists(path), path => $"'{path}' is a folder; give a file name.");
+
+var text = new Argument<string>("text")
+    .Must(t => !string.IsNullOrWhiteSpace(t), "Text can't be empty.");
+
+var root = new RootCommand("Encrypts or decrypts text.")
+    .With(text, mode, rotation, output)
+    .Does(r => Console.WriteLine($"{r.GetValue(mode)} with rotation {r.GetValue(rotation)}: {r.GetValue(text)}"));
+
+return root.Run(args, new CommandLineRunOptions { MessagePrefix = "cipher: " });
+
+internal enum Mode
+{
+    Encrypt,
+    Decrypt,
+}
+```
+
+```text
+$ cipher --mode 7 hello
+cipher: --mode takes a name, not a number; got '7'. Use one of: Encrypt, Decrypt.
+cipher: Run 'cipher --help' for usage.
+$ cipher -r 40 "  "
+cipher: --rotation must be from 1 to 25; got 40.
+cipher: Text can't be empty.
+cipher: Run 'cipher --help' for usage.
+$ cipher -m decrypt -r 3 hello
+Decrypt with rotation 3: hello
+```
+
 ## When checks run
 
 ```mermaid

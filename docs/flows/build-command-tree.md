@@ -5,6 +5,78 @@ _Step 2 of 7 in the [reading order](../README.md#reading-order)._
 System.CommandLine's `Add` and `SetAction` return `void`, so a tree is built statement by statement. The extensions
 here return the symbol, so it is one expression.
 
+## Example
+
+A complete `Program.cs` for a small `notes` tool with two verbs, built as one expression. `With` adds arguments,
+options and subcommands; `Does` sets the action; `AlsoCalled` adds aliases.
+
+```csharp
+using System.CommandLine;
+using MasonLab.CommandLine;
+
+var text = new Argument<string>("text") { Description = "The note." };
+var top = new Option<int>("--top", "-n") { Description = "How many to show.", DefaultValueFactory = _ => 10 };
+var verbose = new Option<bool>("--verbose", "-v") { Description = "Show more.", Recursive = true };
+
+var root = new RootCommand("Keeps short notes.")
+    .With(
+        verbose,
+        new Command("add", "Add a note.")
+            .With(text)
+            .AlsoCalled("a")
+            .Does(r =>
+            {
+                Console.WriteLine($"Added: {r.GetValue(text)}");
+                return ExitCodes.Succeeded;
+            }),
+        new Command("list", "List notes.")
+            .With(top)
+            .AlsoCalled("ls")
+            .Does(r => Console.WriteLine($"Showing {r.GetValue(top)} notes (verbose: {r.GetValue(verbose)})")),
+        new Command("debug-dump", "Internal.").Hidden().Does(_ => Console.WriteLine("dump")));
+
+return root.Run(args);
+```
+
+```text
+$ notes add "Call the bank"
+Added: Call the bank
+$ notes ls -n 3 -v
+Showing 3 notes (verbose: True)
+$ notes --help
+...
+Commands:
+  a, add <text>  Add a note.
+  list, ls       List notes.
+```
+
+For a bigger tool, make each verb a class that derives from `Command` and calls `With` and `Does` in its constructor:
+
+```csharp
+using System.CommandLine;
+using MasonLab.CommandLine;
+
+return new RootCommand("Keeps short notes.").With(new AddCommand()).Run(args);
+
+internal sealed class AddCommand : Command
+{
+    private readonly Argument<string> text = new("text") { Description = "The note." };
+
+    public AddCommand()
+        : base("add", "Add a note.")
+    {
+        this.With(text).AlsoCalled("a").Does(RunAsync);
+    }
+
+    private async Task<int> RunAsync(ParseResult result, CancellationToken cancellationToken)
+    {
+        await File.AppendAllTextAsync("notes.txt", result.GetValue(text) + Environment.NewLine, cancellationToken);
+        result.InvocationConfiguration.Output.WriteLine("Added.");
+        return ExitCodes.Succeeded;
+    }
+}
+```
+
 ## Flow
 
 ```mermaid

@@ -6,6 +6,76 @@ _Step 5 of 7 in the [reading order](../README.md#reading-order)._
 action and return an exit code. They print every problem as one prefixed line, never a stack trace for expected
 failures.
 
+## Example
+
+A tool that maps its own exceptions to exit codes, keeps output testable and supports Ctrl+C.
+
+```csharp
+using System.CommandLine;
+using MasonLab.CommandLine;
+
+var path = new Argument<string>("path") { Description = "File to import." };
+
+var root = new RootCommand("Imports a price list.")
+    .With(path)
+    .Does(async (r, cancellationToken) =>
+    {
+        var file = r.GetValue(path)!;
+        if (!File.Exists(file))
+        {
+            throw new ImportException($"{file} does not exist.");           // expected: one line, exit 1
+        }
+        if (Path.GetExtension(file) != ".csv")
+        {
+            throw new CommandLineUsageException("Only .csv files can be imported."); // usage: exit 2
+        }
+        var lines = await File.ReadAllLinesAsync(file, cancellationToken);  // Ctrl+C cancels this token
+        r.InvocationConfiguration.Output.WriteLine($"Imported {lines.Length} rows.");
+        return ExitCodes.Succeeded;
+    });
+
+var options = new CommandLineRunOptions
+{
+    MessagePrefix = "import: ",
+    PosixBundling = true,  // -abc = -a -b -c
+    ResponseFiles = true,  // @args.rsp expands to the file's arguments
+}
+    .Handle<ImportException>(ExitCodes.Failed)
+    .Handle<UnauthorizedAccessException>(3, ex => "No permission to read the file.");
+
+return await root.RunAsync(args, options);
+
+internal sealed class ImportException(string message) : Exception(message);
+```
+
+```text
+$ import prices.csv
+Imported 2 rows.                              # exit 0
+$ import missing.csv
+import: missing.csv does not exist.           # exit 1, no stack trace
+$ import prices.txt
+import: Only .csv files can be imported.      # exit 2
+$ import
+import: Required argument 'path' missing for command: 'import'.
+import: Run 'import --help' for usage.        # exit 2
+```
+
+In a test, pass writers instead of the console:
+
+```csharp
+using System.CommandLine;
+using MasonLab.CommandLine;
+
+var output = new StringWriter();
+var error = new StringWriter();
+var root = new RootCommand().With(new Option<int>("--count").InRange(1, 5));
+
+int code = root.Run(["--count", "9"], new CommandLineRunOptions { Output = output, Error = error });
+
+Console.WriteLine(code);            // 2
+Console.Write(error.ToString());    // --count must be from 1 to 5; got 9.  (then a "Run ... --help" line)
+```
+
 ## Flow
 
 ```mermaid
