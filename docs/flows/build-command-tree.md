@@ -62,7 +62,8 @@ flowchart TD
 Each verb is a `Command` subclass that declares its options as fields and builds itself in its constructor. The action
 reads values with `result.GetValue(field)`. An option with `Recursive = true` on the root is accepted by every verb.
 
-The `samples/Notes` tool is built this way, and CI publishes it with Native AOT and runs it.
+The [`samples/Notes`](https://github.com/masonlab-one/commandline/tree/main/samples/Notes) tool is a complete example
+built this way.
 
 ---
 

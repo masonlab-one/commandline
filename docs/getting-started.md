@@ -5,6 +5,11 @@ _Step 1 of 7 in the [reading order](README.md#reading-order)._
 Start here. This page builds one small tool from install to a native binary with fixed exit codes, and links each step
 to the page that explains it in depth. Read it top to bottom once; then use the flow pages as reference.
 
+## Requirements
+
+- .NET 10 or .NET 11.
+- System.CommandLine 3.0, which the package brings in.
+
 ## The journey
 
 ```mermaid
@@ -68,13 +73,13 @@ trace. Details: [Run a command](flows/run-command.md).
 dotnet publish -c Release -r linux-x64 -p:PublishAot=true
 ```
 
-The package has no reflection, so there are no trim or AOT warnings. The `samples/Notes` tool in this repository is a
-complete example that CI publishes and runs this way.
+The package has no reflection, so there are no trim or AOT warnings. The
+[`samples/Notes`](https://github.com/masonlab-one/commandline/tree/main/samples/Notes) tool is a complete example
+published this way.
 
 ## Where to go next
 
-- How the pieces fit: [Architecture](architecture.md).
-- Shipping a change to the package itself: [Release a version](flows/release.md).
+- Every public type in one place: [API reference](reference.md).
 
 ---
 
