@@ -7,6 +7,8 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 - `With` and `Does` to build System.CommandLine 3 commands fluently; `AlsoCalled` and `Hidden`.
 - `DefinedValuesOnly` and `DefinedNamesOnly` for enum options and arguments (plain, nullable and arrays).
@@ -17,3 +19,6 @@ in `PublicAPI.*.txt`) needs a new major version.
 - A sample tool (`samples/Notes`) with one class per verb, published with Native AOT in CI.
 - Targets net8.0, net10.0 and net11.0; trim- and AOT-safe. Public API tracking (PublicApiAnalyzers), XML docs on every
   public member, Source Link, symbol packages (`.snupkg`), deterministic CI builds, package README and icon.
+
+[Unreleased]: https://github.com/masonlab-one/commandline/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/masonlab-one/commandline/releases/tag/v0.1.0
