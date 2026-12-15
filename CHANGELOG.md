@@ -7,6 +7,9 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+### Changed
+- A new test checks that every source file holds one type, named like the file.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
