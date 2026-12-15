@@ -1,0 +1,33 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+            11.0.x
+      - run: dotnet test -c Release
+      - run: dotnet format --verify-no-changes
+      - name: Sample builds with Native AOT and runs
+        run: |
+          dotnet publish samples/Notes -c Release -f net10.0 -r linux-x64 -p:PublishAot=true -o publish
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/publish/notes" add "@team check the release" -p high -t work,release
+          "$GITHUB_WORKSPACE/publish/notes" list --min-priority high | grep -q "@team check the release"
+          set +e; "$GITHUB_WORKSPACE/publish/notes" add x -p 9; code=$?; set -e
+          test "$code" -eq 2
+      - run: dotnet pack src/MasonLab.CommandLine -c Release -o artifacts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: artifacts/*nupkg

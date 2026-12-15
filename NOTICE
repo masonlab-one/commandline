@@ -1,0 +1,5 @@
+MasonLab.CommandLine
+Copyright (c) 2026 MasonLab
+
+Built on System.CommandLine (https://github.com/dotnet/command-line-api, MIT licence), which is a package dependency
+and is not included in this repository.
