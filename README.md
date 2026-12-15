@@ -6,6 +6,7 @@
 [![NuGet](https://img.shields.io/nuget/vpre/MasonLab.CommandLine?label=NuGet)](https://www.nuget.org/packages/MasonLab.CommandLine)
 [![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/commandline#licence)
+[![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/commandline/)
 
 Small helpers for [System.CommandLine](https://github.com/dotnet/command-line-api) 3, the parser that keeps working
 under Native AOT. It adds the few things every tool ends up writing by hand:

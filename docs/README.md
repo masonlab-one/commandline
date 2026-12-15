@@ -16,8 +16,8 @@ step to its flow page; every page ends with links to the previous and next page 
 | 3 | [Check values](flows/check-values.md) | `DefinedValuesOnly`, `DefinedNamesOnly`, `Must`, `InRange`: when they run and what they report. |
 | 4 | [Parse lists and pairs](flows/parse-lists-and-pairs.md) | `Separated` and `Pairs`. |
 | 5 | [Run a command](flows/run-command.md) | `Run` and `RunAsync`: parsing, errors, exceptions and exit codes. |
-| 6 | [Architecture](architecture.md) | The types and where they hook into System.CommandLine. |
-| 7 | [Release a version](flows/release.md) | How a tag on `main` becomes a package on nuget.org. |
+| 6 | [API reference](reference.md) | Every public type, setting and option in one place, and the behaviour you can rely on. |
+| 7 | [Troubleshooting and FAQ](troubleshooting.md) | Fixes for the errors people hit first, and answers to common questions. |
 
 ## Terms
 

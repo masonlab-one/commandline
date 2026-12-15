@@ -79,4 +79,4 @@ sequenceDiagram
 <!-- nav -->
 - Previous: [Parse lists and pairs](parse-lists-and-pairs.md)
 - [Documentation home](../README.md)
-- Next: [Architecture](../architecture.md)
+- Next: [API reference](../reference.md)
