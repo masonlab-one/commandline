@@ -10,6 +10,9 @@ in `PublicAPI.*.txt`) needs a new major version.
 ### Changed
 - A new test checks that every source file holds one type, named like the file.
 
+### Removed
+- **Breaking:** .NET 8 is no longer a target, since its support ended on 10 November 2026. The package now targets .NET 10 and 11.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
