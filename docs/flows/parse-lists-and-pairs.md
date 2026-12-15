@@ -4,6 +4,61 @@ _Step 4 of 7 in the [reading order](../README.md#reading-order)._
 
 `Separated` and `Pairs` set the option's `CustomParser`, so the value is built from all its tokens at once.
 
+## Example
+
+A `generate` command that takes a list of formats (comma-separated or repeated, checked against an enum) and
+`key=value` pairs.
+
+```csharp
+using System.CommandLine;
+using MasonLab.CommandLine;
+
+var formats = new Option<Format[]>("--format", "-f") { Description = "Output formats.", Required = true }
+    .Separated(','); // names in any case; an undeclared name is a parse error
+
+var tags = new Option<string[]>("--tag", "-t") { Description = "Free-form tags." }
+    .Separated(';');
+
+var roles = new Option<Dictionary<string, string>>("--role", "-r") { Description = "role=token pairs." }
+    .Pairs(); // '=' separator, keys compared ordinally; pass StringComparer.OrdinalIgnoreCase to relax
+
+var root = new RootCommand("Generates theme files.")
+    .With(formats, tags, roles)
+    .Does(r =>
+    {
+        Console.WriteLine("Formats: " + string.Join(", ", r.GetValue(formats)!));
+        Console.WriteLine("Tags: " + string.Join(", ", r.GetValue(tags) ?? []));
+        foreach (var (role, token) in r.GetValue(roles) ?? [])
+        {
+            Console.WriteLine($"  {role} -> {token}");
+        }
+    });
+
+return root.Run(args);
+
+internal enum Format
+{
+    Css,
+    Scss,
+    Tailwind,
+    Dart,
+}
+```
+
+```text
+$ gen -f css,dart -f Tailwind -t "a;b" -r primary=blue.600 -r danger=red.600
+Formats: Css, Dart, Tailwind
+Tags: a, b
+  primary -> blue.600
+  danger -> red.600
+$ gen -f css,pdf
+'pdf' is not a value of --format. Use one of: Css, Scss, Tailwind, Dart.
+Run 'gen --help' for usage.
+$ gen -f css -r primary
+--role takes key=value; got 'primary'.
+Run 'gen --help' for usage.
+```
+
 ## Separated lists
 
 ```mermaid
