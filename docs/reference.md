@@ -23,7 +23,7 @@ they are. For how each piece works step by step, follow the links to the flow pa
 | `DefinedValuesOnly()` | enum option or argument | Accepts names or numbers, but only defined ones. |
 | `InRange(min, max)` | option or argument | Rejects values outside the range. |
 | `Must(rule, error)` | option or argument | Your own rule, with a fixed or computed message. |
-| `Separated(separator)` | `Option<string[]>`, `Option<TEnum[]>` | `--tags a,b,c`. See [Parse lists and pairs](flows/parse-lists-and-pairs.md). |
+| `Separated(separator)` | `Option<string[]>`, `Option<TEnum[]>` | `--tags a,b,c`. On an enum list, `DefinedNamesOnly()` and `DefinedValuesOnly()` check each item. See [Parse lists and pairs](flows/parse-lists-and-pairs.md). |
 | `Pairs([separator], [keyComparer])` | `Option<Dictionary<string, string>>` | `--set key=value`, repeatable. |
 
 ## Running

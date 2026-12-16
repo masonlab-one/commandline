@@ -39,6 +39,45 @@ public class ListValueTests
             io.ErrorLines[..2]);
     }
 
+    [Theory]
+    [InlineData("names")]
+    [InlineData("values")]
+    public void Separated_enum_lists_work_with_the_defined_checks_in_either_order(string check)
+    {
+        Option<Mode[]> Build(bool checkFirst)
+        {
+            var option = new Option<Mode[]>("--modes", "-m");
+            if (checkFirst)
+            {
+                option = check == "names" ? option.DefinedNamesOnly() : option.DefinedValuesOnly();
+                return option.Separated(',');
+            }
+            option = option.Separated(',');
+            return check == "names" ? option.DefinedNamesOnly() : option.DefinedValuesOnly();
+        }
+
+        foreach (var checkFirst in new[] { true, false })
+        {
+            var (exit, value, io) = Run(Build(checkFirst), "-m", "decrypt,Encrypt", "-m", "decrypt");
+            Assert.True(exit == 0, string.Join('\n', io.ErrorLines));
+            Assert.Equal([Mode.Decrypt, Mode.Encrypt, Mode.Decrypt], value);
+
+            var (badExit, _, badIo) = Run(Build(checkFirst), "-m", "decrypt,Sign");
+            Assert.Equal(ExitCodes.Usage, badExit);
+            Assert.Equal(["'Sign' is not a value of --modes. Use one of: Decrypt, Encrypt."], badIo.ErrorLines[..1]);
+            Assert.DoesNotContain(badIo.ErrorLines, line => line.Contains("takes one value", StringComparison.Ordinal));
+        }
+    }
+
+    [Fact]
+    public void Separated_enum_lists_with_DefinedNamesOnly_refuse_numbers_item_by_item()
+    {
+        var (exit, _, io) = Run(new Option<Mode[]>("--modes").Separated(',').DefinedNamesOnly(), "--modes", "decrypt,2");
+
+        Assert.Equal(ExitCodes.Usage, exit);
+        Assert.Equal(["--modes takes a name, not a number; got '2'. Use one of: Decrypt, Encrypt."], io.ErrorLines[..1]);
+    }
+
     [Fact]
     public void Pairs_reads_key_value_pairs_and_the_last_value_of_a_key_wins()
     {

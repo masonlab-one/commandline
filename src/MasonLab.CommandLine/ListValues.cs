@@ -1,5 +1,6 @@
 using System.CommandLine;
 using System.CommandLine.Parsing;
+using System.Runtime.CompilerServices;
 
 namespace MasonLab.CommandLine;
 
@@ -10,6 +11,9 @@ namespace MasonLab.CommandLine;
 /// </summary>
 public static class ListValues
 {
+    // The separator each Separated option splits on, so DefinedValuesOnly/DefinedNamesOnly check items, not whole tokens.
+    private static readonly ConditionalWeakTable<Symbol, StrongBox<char>> Separators = [];
+
     /// <summary>Splits each value on <paramref name="separator"/>, so with <c>','</c> <c>-f a,b -f c</c> gives <c>a</c>, <c>b</c>, <c>c</c>. Blank items are dropped.</summary>
     /// <param name="option">The option.</param>
     /// <param name="separator">The separator.</param>
@@ -17,6 +21,7 @@ public static class ListValues
     public static Option<string[]> Separated(this Option<string[]> option, char separator)
     {
         ArgumentNullException.ThrowIfNull(option);
+        Separators.AddOrUpdate(option, new StrongBox<char>(separator));
         option.CustomParser = r => [.. Split(r, separator)];
         return option;
     }
@@ -24,7 +29,8 @@ public static class ListValues
     /// <summary>
     /// Splits each value on <paramref name="separator"/> and reads each item as an enum value by name (any case) or
     /// number. Values that are not declared are parse errors, as with
-    /// <see cref="ValueChecks.DefinedValuesOnly{TEnum}(Option{TEnum[]})"/>.
+    /// <see cref="ValueChecks.DefinedValuesOnly{TEnum}(Option{TEnum[]})"/>. Add
+    /// <see cref="ValueChecks.DefinedNamesOnly{TEnum}(Option{TEnum[]})"/> to refuse numbers; it checks each item.
     /// </summary>
     /// <typeparam name="TEnum">The enum type.</typeparam>
     /// <param name="option">The option.</param>
@@ -34,6 +40,7 @@ public static class ListValues
         where TEnum : struct, Enum
     {
         ArgumentNullException.ThrowIfNull(option);
+        Separators.AddOrUpdate(option, new StrongBox<char>(separator));
         option.CustomParser = r =>
         {
             var values = new List<TEnum>();
@@ -85,6 +92,18 @@ public static class ListValues
             return pairs;
         };
         return option;
+    }
+
+    /// <summary>True when the result's option was made <see cref="Separated{TEnum}"/>; gives its separator.</summary>
+    internal static bool TryGetSeparator(SymbolResult result, out char separator)
+    {
+        separator = default;
+        if (result is OptionResult option && Separators.TryGetValue(option.Option, out var box))
+        {
+            separator = box.Value;
+            return true;
+        }
+        return false;
     }
 
     private static IEnumerable<string> Split(ArgumentResult result, char separator) =>
