@@ -30,6 +30,13 @@ name, such as `-abc`.
 Plain System.CommandLine parses any number into an enum. Add `DefinedNamesOnly()` (names only) or `DefinedValuesOnly()`
 (defined names or numbers). See [Check values](flows/check-values.md).
 
+## `-f css,dart` says "takes one value"
+
+That was a bug in 0.1.0 when an enum list used both `Separated(',')` and `DefinedNamesOnly()` or
+`DefinedValuesOnly()`: the check read `css,dart` as one value. It is fixed in the next release, where the checks read
+each item. On 0.1.0, leave the check off a `Separated` list (the list parser already refuses undeclared names) or
+repeat the option instead (`-f css -f dart`).
+
 ## How do I report a usage error found after parsing?
 
 Throw `CommandLineUsageException` from the action. `Run` writes the message with your prefix and returns `2`.

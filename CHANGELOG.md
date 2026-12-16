@@ -7,6 +7,11 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+### Fixed
+- An enum-list option made `Separated` refused every list (`-f css,dart`) once `DefinedNamesOnly` or
+  `DefinedValuesOnly` was also applied: the check read the whole token as one value. It now checks each item, in
+  either call order, and `DefinedNamesOnly` refuses numbers item by item.
+
 ### Changed
 - A new test checks that every source file holds one type, named like the file.
 

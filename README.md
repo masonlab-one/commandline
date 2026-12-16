@@ -118,7 +118,7 @@ way; CI publishes it with Native AOT.
 | Call | Gives |
 | --- | --- |
 | `new Option<string[]>("-f").Separated(',')` | `-f a,b -f c` is `a`, `b`, `c`. Add `AllowMultipleArgumentsPerToken = true` to also take `-f a b`. |
-| `new Option<Format[]>("-f").Separated(',')` | The same for enums, with undeclared values refused. |
+| `new Option<Format[]>("-f").Separated(',')` | The same for enums, with undeclared values refused. Add `.DefinedNamesOnly()` to refuse numbers too; it checks each item. |
 | `new Option<Dictionary<string, string>>("-r").Pairs()` | `-r primary=color.blue -r danger=color.red`. The value may contain `=` and commas; a repeated key keeps its last value. |
 
 ### Running

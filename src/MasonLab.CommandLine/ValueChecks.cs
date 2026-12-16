@@ -275,10 +275,18 @@ public static class ValueChecks
     private static void CheckEnumTokens<TEnum>(SymbolResult result, string display, bool allowNumbers)
         where TEnum : struct, Enum
     {
-        foreach (var text in result.Tokens.Select(token => token.Value))
+        var separated = ListValues.TryGetSeparator(result, out var separator);
+        var values = result.Tokens.Select(token => token.Value);
+        if (separated)
         {
-            // A token that is not an enum value at all is already a conversion error; report only the ones it lets through.
+            values = values.SelectMany(t => t.Split(separator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+        }
+        foreach (var text in values)
+        {
+            // A value that is not an enum value at all is already a parse error (from the conversion, or from Separated
+            // for a listed item); report only the ones that got through.
             if (Enum.TryParse<TEnum>(text.Trim(), ignoreCase: true, out _)
+                && (!separated || ParseEnum<TEnum>(text, display, allowNumbers: true, out _) is null)
                 && ParseEnum<TEnum>(text, display, allowNumbers, out _) is { } problem)
             {
                 result.AddError(problem);

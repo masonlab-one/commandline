@@ -14,7 +14,8 @@ using System.CommandLine;
 using MasonLab.CommandLine;
 
 var formats = new Option<Format[]>("--format", "-f") { Description = "Output formats.", Required = true }
-    .Separated(','); // names in any case; an undeclared name is a parse error
+    .Separated(',')       // names in any case; an undeclared name is a parse error
+    .DefinedNamesOnly();  // and no numbers: "-f css,2" is refused
 
 var tags = new Option<string[]>("--tag", "-t") { Description = "Free-form tags." }
     .Separated(';');
@@ -54,6 +55,9 @@ Tags: a, b
 $ gen -f css,pdf
 'pdf' is not a value of --format. Use one of: Css, Scss, Tailwind, Dart.
 Run 'gen --help' for usage.
+$ gen -f css,2
+--format takes a name, not a number; got '2'. Use one of: Css, Scss, Tailwind, Dart.
+Run 'gen --help' for usage.
 $ gen -f css -r primary
 --role takes key=value; got 'primary'.
 Run 'gen --help' for usage.
@@ -67,7 +71,9 @@ flowchart TD
     S --> K{"Option type"}
     K -->|"string[]"| A(["css, scss, json"])
     K -->|"TEnum[]"| E{"each item: declared enum value?"}
-    E -->|yes| A2(["values in order"])
+    E -->|yes| N{"DefinedNamesOnly and<br/>the item is a number?"}
+    N -->|no| A2(["values in order"])
+    N -->|yes| ER2(["'-f takes a name, not a number; got ...'"])
     E -->|no| ER(["parse error per bad item"])
 ```
 
@@ -75,6 +81,8 @@ flowchart TD
 - Add `AllowMultipleArgumentsPerToken = true` to also accept `-f css scss`.
 - Enum lists use the same check as [`DefinedValuesOnly`](check-values.md): names in any case or declared numbers;
   undeclared values are errors.
+- Add [`DefinedNamesOnly()`](check-values.md) (or `DefinedValuesOnly()`) to an enum list to refuse numbers too. The check
+  reads each item, not the whole token, so `-f css,dart` is two values. The order of the calls does not matter.
 
 ## Pairs
 

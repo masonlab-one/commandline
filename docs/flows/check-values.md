@@ -100,6 +100,10 @@ flowchart TD
 Both work on `Option<T>`, `Option<T?>`, `Option<T[]>`, `Argument<T>`, `Argument<T?>` and `Argument<T[]>`. Every message
 lists the enum's names. Arguments are shown as `<name>`.
 
+On an enum list made [`Separated`](parse-lists-and-pairs.md), the checks read each item instead of the whole token,
+so `-f css,dart` is two names, not "several names in one token". A number among the items is refused by
+`DefinedNamesOnly()`; an undeclared item is reported once, by the list parser.
+
 ## Custom rules and ranges
 
 ```mermaid
